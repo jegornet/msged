@@ -8,6 +8,8 @@ endif()
 PROJECT(msged C)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
+include(GNUInstallDirs)
+
 option(BUILD_SHARED_LIBS "Build shared libs" ON)
 
 if(CMAKE_BUILD_TYPE MATCHES Debug)
@@ -100,3 +102,23 @@ INSTALL(TARGETS msged
   RUNTIME DESTINATION bin
   LIBRARY DESTINATION lib
 )
+
+# Install readmaps and writmaps files
+file(GLOB MAPS_FILES "${CMAKE_CURRENT_SOURCE_DIR}/bin/readmaps.*" "${CMAKE_CURRENT_SOURCE_DIR}/bin/writmaps.*")
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+  # On RPM/DEB systems install to /usr/share/msged
+  install(FILES ${MAPS_FILES} DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/msged)
+else()
+  # On other systems install to share directory relative to prefix
+  install(FILES ${MAPS_FILES} DESTINATION share)
+endif()
+
+if (MSVC)
+  set(CPACK_GENERATOR ${CPACK_GENERATOR} 7Z)
+else()
+  set(CPACK_GENERATOR ${CPACK_GENERATOR} TGZ)
+endif (MSVC)
+
+set(CPACK_STRIP_FILES TRUE)
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+INCLUDE(CPack)
