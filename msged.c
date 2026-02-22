@@ -82,6 +82,7 @@ static void pm_next_area(void);
 /* local/global variables */
 char * versionStr     = NULL;
 int scan              = 0;          /* set scan = 1 to scan for new mail at startup */
+int skipintro         = 0;          /* set skipintro = 1 to skip intro window */
 static int endMain    = 0;
 static int errorlevel = 0;
 int direction         = RIGHT;      /* travel direction in msgbase */

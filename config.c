@@ -106,7 +106,8 @@ static char * cfgverbs[] =
     "ReadMap",
     "WriteMap",
     "CharsetAlias",
-    "AreaDesc",      "GroupSettings",      NULL
+    "AreaDesc",      "GroupSettings",      "SkipIntro",
+    NULL
 };
 
 #define CFG_NAME 0
@@ -176,6 +177,7 @@ static char * cfgverbs[] =
 #define CFG_CHARSETALIAS 64
 #define CFG_AREADESC 65
 #define CFG_GROUPSETTINGS 66
+#define CFG_SKIPINTRO 67
 
 static struct colorverb colortable[] =
 {   {"Black",
@@ -3672,6 +3674,10 @@ static void parseconfig(FILE * fp)
                 scan = 1;
                 break;
 
+            case CFG_SKIPINTRO:
+                skipintro = 1;
+                break;
+
             case CFG_MOUNTDIR:
                 parse_tokens(value, tokens, 2);
 
@@ -4078,20 +4084,24 @@ void opening(char * cfgfile, char * areafile)
 
     adapt_margins();
 
-    hCurr = WndTop();
+    if(!skipintro)
+    {
+        hCurr = WndTop();
 
-    hWnd = WndPopUp(42, 6, SBDR | SHADOW, cm[IN_BTXT], cm[IN_NTXT]);
+        hWnd = WndPopUp(42, 6, SBDR | SHADOW, cm[IN_BTXT], cm[IN_NTXT]);
 
-/*  WndPutsCen(0, cm[IN_NTXT], PROG " Mail Reader"); */
-/*  WndPutsCen(2, cm[IN_BTXT], "Version " VERPROJECT " " VERNUM VERPATCH VERBRANCH); */
-/*  WndPutsCen(4, cm[IN_NTXT], "Press a key to continue"); */
-    WndPutsCen(0, cm[IN_NTXT], versionStr);
-    WndPutsCen(2, cm[IN_NTXT], "Press a key to continue");
+/*      WndPutsCen(0, cm[IN_NTXT], PROG " Mail Reader"); */
+/*      WndPutsCen(2, cm[IN_BTXT], "Version " VERPROJECT " " VERNUM VERPATCH VERBRANCH); */
+/*      WndPutsCen(4, cm[IN_NTXT], "Press a key to continue"); */
+        WndPutsCen(0, cm[IN_NTXT], versionStr);
+        WndPutsCen(2, cm[IN_NTXT], "Press a key to continue");
 
-    GetKey();
+        GetKey();
 
-    WndClose(hWnd);
-    WndCurr(hCurr);
+        WndClose(hWnd);
+        WndCurr(hCurr);
+    }
+
     TTScolor(cm[CM_NTXT]);
     TTClear(hMnScr->x1, hMnScr->y1, hMnScr->x2, hMnScr->y2);
 } /* opening */

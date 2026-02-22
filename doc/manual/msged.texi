@@ -2574,6 +2574,7 @@ are generally case-insensitive.
 * Right::                       Selecting the right margin for message display.
 * RobotName::                   Do not use templates for Areafix mails :-)
 * Scan::                        Enabling auto-scan on program startup.
+* SkipIntro::                   Skip intro window on startup.
 * SoftCrXlat::                  How to treat code 0x8D (e.g. cyrillic En).
 * SortAreas::                   Sort message areas by name or group.
 * Squish::                      Specifying a Squish format mail area.
@@ -3684,7 +3685,7 @@ defined robot names, @value{MSGED} will not insert the usual message
 template. (VoteMgr will be confused if the first line in your Message is
 "Hello VoteMgr" instead of the expected meta command @dots{}).
 
-@node Scan, SoftCrXlat, RobotName, Keywords
+@node Scan, SkipIntro, RobotName, Keywords
 @subsection Scan
 @findex Scan
 @table @asis
@@ -3695,7 +3696,18 @@ template. (VoteMgr will be confused if the first line in your Message is
 If this keyword is specified, @value{MSGED} will automatically scan all
 message areas on startup.
 
-@node SoftCrXlat, SortAreas, Scan, Keywords
+@node SkipIntro, SoftCrXlat, Scan, Keywords
+@subsection SkipIntro
+@findex SkipIntro
+@table @asis
+@item Syntax:
+@code{SkipIntro}
+@end table
+
+If this keyword is specified, @value{MSGED} will skip the intro window
+with "Press a key to continue" message on startup.
+
+@node SoftCrXlat, SortAreas, SkipIntro, Keywords
 @subsection SoftCrXlat
 @findex SoftCrXlat
 @table @asis

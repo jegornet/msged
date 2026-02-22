@@ -433,6 +433,7 @@ extern int msgederr;              /* global error number */
 extern int cmd_dbginfo;           /* show debugging info at startup? */
 extern int areas_type;            /* areas read from fastecho */
 extern int scan;                  /* scan areas for new mail at startup? */
+extern int skipintro;             /* skip intro window? */
 extern int * grouparealist;
 
 #endif // ifndef INCL_MAIN
